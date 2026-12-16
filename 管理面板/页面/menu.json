@@ -1,0 +1,8 @@
+{
+  "title": "Secluded",
+  "icon": "Robot",
+  "group": "设置",
+  "parent": "对接机器人",
+  "order": 7,
+  "page": "index.html"
+}
