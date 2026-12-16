@@ -68,7 +68,6 @@ secluded事:new $事件$
 如果:%secluded事%!=
     $secluded事.监听 secluded_status %库目录%/入口/面板.n 状态$
     $secluded事.监听 secluded_sandbox_run %库目录%/入口/面板.n 沙箱$
-如果尾
 
 [函数]重载
 $确保默认词库$
