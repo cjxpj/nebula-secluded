@@ -19,11 +19,15 @@ $引入 @/协议$
     返回
 如果尾
 账:$当前账号$
-体:$JSON设置文本 [] 0 Account %账%$
-体.0.Group::Group
-体.0.GroupId::%群号%
-体.0.GroupProhibit::GroupProhibit
-体.0.Time::%秒数%
+体:@[
+    @{
+        Account::%账%
+        Group::Group
+        GroupId::%群号%
+        GroupProhibit::GroupProhibit
+        Time::%秒数%
+    }
+]
 如果:%成员%!=
     体.0.People::People
     体.0.Uin::%成员%
@@ -40,11 +44,15 @@ $发体 %体%$
     返回
 如果尾
 账:$当前账号$
-体:$JSON设置文本 [] 0 Account %账%$
-体.0.Group::Group
-体.0.GroupId::%群号%
-体.0.GroupMemberExit::GroupMemberExit
-体.0.Uin::%成员%
+体:@[
+    @{
+        Account::%账%
+        Group::Group
+        GroupId::%群号%
+        GroupMemberExit::GroupMemberExit
+        Uin::%成员%
+    }
+]
 $发体 %体%$
 
 // 邀请加群 <群号> <QQ>
@@ -57,11 +65,15 @@ $发体 %体%$
     返回
 如果尾
 账:$当前账号$
-体:$JSON设置文本 [] 0 Account %账%$
-体.0.Group::Group
-体.0.GroupId::%群号%
-体.0.GroupMemberJoin::GroupMemberJoin
-体.0.Uin::%QQ%
+体:@[
+    @{
+        Account::%账%
+        Group::Group
+        GroupId::%群号%
+        GroupMemberJoin::GroupMemberJoin
+        Uin::%QQ%
+    }
+]
 $发体 %体%$
 
 // 修改群名 <群号> <新群名>
@@ -74,10 +86,14 @@ $发体 %体%$
     返回
 如果尾
 账:$当前账号$
-体:$JSON设置文本 [] 0 Account %账%$
-体.0.GroupId::%群号%
-体.0.GroupModifyName::GroupModifyName
-体.0.GroupName::%群名%
+体:@[
+    @{
+        Account::%账%
+        GroupId::%群号%
+        GroupModifyName::GroupModifyName
+        GroupName::%群名%
+    }
+]
 $发体 %体%$
 
 // 管理员变动 <群号> <QQ> <add|del|添加|删除|取消>
@@ -110,11 +126,15 @@ $发体 %体%$
     返回
 如果尾
 账:$当前账号$
-体:$JSON设置文本 [] 0 Account %账%$
-体.0.Group::Group
-体.0.GroupId::%群号%
-体.0.GroupModifyAdmin::GroupModifyAdmin
-体.0.Uin::%QQ%
+体:@[
+    @{
+        Account::%账%
+        Group::Group
+        GroupId::%群号%
+        GroupModifyAdmin::GroupModifyAdmin
+        Uin::%QQ%
+    }
+]
 体:$JSON设置文本 %体% 0 %键% %键%$
 $发体 %体%$
 
@@ -128,11 +148,15 @@ $发体 %体%$
     返回
 如果尾
 账:$当前账号$
-体:$JSON设置文本 [] 0 Account %账%$
-体.0.Group::Group
-体.0.GroupId::%群号%
-体.0.GroupBeatABeat::GroupBeatABeat
-体.0.Uin::%QQ%
+体:@[
+    @{
+        Account::%账%
+        Group::Group
+        GroupId::%群号%
+        GroupBeatABeat::GroupBeatABeat
+        Uin::%QQ%
+    }
+]
 $发体 %体%$
 
 // 群打卡 <群号>
@@ -142,9 +166,13 @@ $发体 %体%$
     返回
 如果尾
 账:$当前账号$
-体:$JSON设置文本 [] 0 Account %账%$
-体.0.GroupId::%群号%
-体.0.GroupClockin::GroupClockin
+体:@[
+    @{
+        Account::%账%
+        GroupId::%群号%
+        GroupClockin::GroupClockin
+    }
+]
 $发体 %体%$
 
 // 群通知处理 <群号> <消息ID> <Code> <yes|no|同意|通过|拒绝> [拒绝理由]
@@ -180,11 +208,15 @@ $发体 %体%$
     返回
 如果尾
 账:$当前账号$
-体:$JSON设置文本 [] 0 Account %账%$
-体.0.GroupId::%群号%
-体.0.GroupNotify::GroupNotify
-体.0.MsgId::%消息ID%
-体.0.Code::%验证码%
+体:@[
+    @{
+        Account::%账%
+        GroupId::%群号%
+        GroupNotify::GroupNotify
+        MsgId::%消息ID%
+        Code::%验证码%
+    }
+]
 体:$JSON设置文本 %体% 0 %键% %键%$
 如果:%键%==No&&%理由%!=
     体.0.Text::%理由%
@@ -201,10 +233,14 @@ $发体 %体%$
     返回
 如果尾
 账:$当前账号$
-体:$JSON设置文本 [] 0 Account %账%$
-体.0.GroupId::%群号%
-体.0.GroupReceivingMode::GroupReceivingMode
-体.0.Value::%模式%
+体:@[
+    @{
+        Account::%账%
+        GroupId::%群号%
+        GroupReceivingMode::GroupReceivingMode
+        Value::%模式%
+    }
+]
 $发体 %体%$
 
 // 群待办 <群号> <消息ID> <add|del|添加|删除>
@@ -235,11 +271,15 @@ $发体 %体%$
     返回
 如果尾
 账:$当前账号$
-体:$JSON设置文本 [] 0 Account %账%$
-体.0.Group::Group
-体.0.GroupId::%群号%
-体.0.GroupTodos::GroupTodos
-体.0.MsgId::%消息ID%
+体:@[
+    @{
+        Account::%账%
+        Group::Group
+        GroupId::%群号%
+        GroupTodos::GroupTodos
+        MsgId::%消息ID%
+    }
+]
 体:$JSON设置文本 %体% 0 %键% %键%$
 $发体 %体%$
 
@@ -334,12 +374,16 @@ $写文件 %路径% %合%$
     返回
 如果尾
 账:$当前账号$
-体:$JSON设置文本 [] 0 Account %账%$
-体.0.All::All
-体.0.Group::Group
-体.0.GroupId::%群号%
-体.0.GroupProhibit::GroupProhibit
-体.0.Open::Open
+体:@[
+    @{
+        Account::%账%
+        All::All
+        Group::Group
+        GroupId::%群号%
+        GroupProhibit::GroupProhibit
+        Open::Open
+    }
+]
 $发体 %体%$
 
 // 全体解禁 <群号>
@@ -349,12 +393,16 @@ $发体 %体%$
     返回
 如果尾
 账:$当前账号$
-体:$JSON设置文本 [] 0 Account %账%$
-体.0.All::All
-体.0.Group::Group
-体.0.GroupId::%群号%
-体.0.GroupProhibit::GroupProhibit
-体.0.Close::Close
+体:@[
+    @{
+        Account::%账%
+        All::All
+        Group::Group
+        GroupId::%群号%
+        GroupProhibit::GroupProhibit
+        Close::Close
+    }
+]
 $发体 %体%$
 
 // 创建群聊 <群名>
@@ -364,9 +412,13 @@ $发体 %体%$
     返回
 如果尾
 账:$当前账号$
-体:$JSON设置文本 [] 0 Account %账%$
-体.0.GroupCreate::GroupCreate
-体.0.GroupName::%群名%
+体:@[
+    @{
+        Account::%账%
+        GroupCreate::GroupCreate
+        GroupName::%群名%
+    }
+]
 $请求 %体%$
 
 // 加群 <群号> [验证信息]
@@ -376,9 +428,13 @@ $请求 %体%$
     返回
 如果尾
 账:$当前账号$
-体:$JSON设置文本 [] 0 Account %账%$
-体.0.UserJoinGroup::UserJoinGroup
-体.0.GroupId::%群号%
+体:@[
+    @{
+        Account::%账%
+        UserJoinGroup::UserJoinGroup
+        GroupId::%群号%
+    }
+]
 如果:%验证信息%!=
     体.0.Info::%验证信息%
 如果尾

@@ -115,9 +115,13 @@ $发报 %报%$
     SilkEncode::SilkEncode
     ProgressPush::%纳%
 }
-体:$JSON设置文本 [] 0 Account %账%$
-体.0.Group::Group
-体.0.GroupId::%群号%
+体:@[
+    @{
+        Account::%账%
+        Group::Group
+        GroupId::%群号%
+    }
+]
 体+:%行%
 $发体 %体%$
 
@@ -144,9 +148,13 @@ $发体 %体%$
 如果:%封面%!=
     行.Img::%封面%
 如果尾
-体:$JSON设置文本 [] 0 Account %账%$
-体.0.Group::Group
-体.0.GroupId::%群号%
+体:@[
+    @{
+        Account::%账%
+        Group::Group
+        GroupId::%群号%
+    }
+]
 体+:%行%
 $发体 %体%$
 
@@ -160,10 +168,14 @@ $发体 %体%$
     返回
 如果尾
 账:$当前账号$
-体:$JSON设置文本 [] 0 Account %账%$
-体.0.Group::Group
-体.0.GroupId::%群号%
-体.0.Withdraw::%消息ID%
+体:@[
+    @{
+        Account::%账%
+        Group::Group
+        GroupId::%群号%
+        Withdraw::%消息ID%
+    }
+]
 $请求 %体%$
 
 // 灰色消息 <群号> <文本>
@@ -176,11 +188,15 @@ $请求 %体%$
     返回
 如果尾
 账:$当前账号$
-体:$JSON设置文本 [] 0 Account %账%$
-体.0.Group::Group
-体.0.GroupId::%群号%
-体.0.GrayTip::GrayTip
-体.0.Text::%正文%
+体:@[
+    @{
+        Account::%账%
+        Group::Group
+        GroupId::%群号%
+        GrayTip::GrayTip
+        Text::%正文%
+    }
+]
 $发体 %体%$
 
 // Xml卡片 <群号> <Xml内容>
@@ -193,9 +209,13 @@ $发体 %体%$
     返回
 如果尾
 账:$当前账号$
-体:$JSON设置文本 [] 0 Account %账%$
-体.0.GroupId::%群号%
-体.0.Xml::%XML%
+体:@[
+    @{
+        Account::%账%
+        GroupId::%群号%
+        Xml::%XML%
+    }
+]
 $发体 %体%$
 
 // Json卡片 <群号> <Json内容>
@@ -208,9 +228,13 @@ $发体 %体%$
     返回
 如果尾
 账:$当前账号$
-体:$JSON设置文本 [] 0 Account %账%$
-体.0.GroupId::%群号%
-体.0.Json::%JSON%
+体:@[
+    @{
+        Account::%账%
+        GroupId::%群号%
+        Json::%JSON%
+    }
+]
 $发体 %体%$
 
 // 空间点赞 <QQ> <空间消息ID>
@@ -223,11 +247,15 @@ $发体 %体%$
     返回
 如果尾
 账:$当前账号$
-体:$JSON设置文本 [] 0 Account %账%$
-体.0.Qzone::Qzone
-体.0.Like::Like
-体.0.Uin::%QQ%
-体.0.MsgId::%消息ID%
+体:@[
+    @{
+        Account::%账%
+        Qzone::Qzone
+        Like::Like
+        Uin::%QQ%
+        MsgId::%消息ID%
+    }
+]
 $发体 %体%$
 
 // 贴表情 <群号> <消息ID> <表情数据>
@@ -243,11 +271,15 @@ $发体 %体%$
     返回
 如果尾
 账:$当前账号$
-体:$JSON设置文本 [] 0 Account %账%$
-体.0.Group::Group
-体.0.GroupId::%群号%
-体.0.MsgId::%消息ID%
-体.0.EmoReply::%表情%
+体:@[
+    @{
+        Account::%账%
+        Group::Group
+        GroupId::%群号%
+        MsgId::%消息ID%
+        EmoReply::%表情%
+    }
+]
 $发体 %体%$
 
 // 点赞 <Uin> <Uid> <Value>
@@ -263,17 +295,21 @@ $发体 %体%$
     返回
 如果尾
 账:$当前账号$
-体:$JSON设置文本 [] 0 Account %账%$
-体.0.FavoriteCard::FavoriteCard
-体.0.Uin::%Uin%
-体.0.Uid::%Uid%
-体.0.Value::%值%
+体:@[
+    @{
+        Account::%账%
+        FavoriteCard::FavoriteCard
+        Uin::%Uin%
+        Uid::%Uid%
+        Value::%值%
+    }
+]
 $发体 %体%$
 
 // 本次消息的图片：无参返回链接数组，传序号返回第 N 张（1 起），越界返回 null
 @$机器人函数$
 [函数]IMG 序号
-列:%secluded图片%
+列:%secluded.图片%
 如果:%序号%==
     %列%
     返回

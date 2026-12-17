@@ -16,9 +16,13 @@ $引入 @/协议$
     返回
 如果尾
 账:$当前账号$
-体:$JSON设置文本 [] 0 Account %账%$
-体.0.UserAddFriend::UserAddFriend
-体.0.Uin::%QQ%
+体:@[
+    @{
+        Account::%账%
+        UserAddFriend::UserAddFriend
+        Uin::%QQ%
+    }
+]
 如果:%验证信息%!=
     体.0.Info::%验证信息%
 如果尾
@@ -31,9 +35,13 @@ $发体 %体%$
     返回
 如果尾
 账:$当前账号$
-体:$JSON设置文本 [] 0 Account %账%$
-体.0.UserDelFriend::UserDelFriend
-体.0.Uin::%QQ%
+体:@[
+    @{
+        Account::%账%
+        UserDelFriend::UserDelFriend
+        Uin::%QQ%
+    }
+]
 $发体 %体%$
 
 // 设置好友备注 <QQ> <备注>
@@ -46,10 +54,14 @@ $发体 %体%$
     返回
 如果尾
 账:$当前账号$
-体:$JSON设置文本 [] 0 Account %账%$
-体.0.FriendSetRemark::FriendSetRemark
-体.0.Uin::%QQ%
-体.0.Name::%备注%
+体:@[
+    @{
+        Account::%账%
+        FriendSetRemark::FriendSetRemark
+        Uin::%QQ%
+        Name::%备注%
+    }
+]
 $发体 %体%$
 
 // 获取好友列表
@@ -59,7 +71,11 @@ $发体 %体%$
 如果:%账%==
     返回
 如果尾
-体:$JSON设置文本 [] 0 Account %账%$
-体.0.FriendListGet::FriendListGet
+体:@[
+    @{
+        Account::%账%
+        FriendListGet::FriendListGet
+    }
+]
 $请求 %体%$
 

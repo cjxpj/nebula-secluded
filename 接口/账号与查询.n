@@ -50,9 +50,13 @@ $请求 %体%$
     返回
 如果尾
 账:$当前账号$
-体:$JSON设置文本 [] 0 Account %账%$
-体.0.GroupMemberListGet::GroupMemberListGet
-体.0.GroupId::%群号%
+体:@[
+    @{
+        Account::%账%
+        GroupMemberListGet::GroupMemberListGet
+        GroupId::%群号%
+    }
+]
 $请求 %体%$
 
 // 获取不活跃列表 <群号>
@@ -62,9 +66,13 @@ $请求 %体%$
     返回
 如果尾
 账:$当前账号$
-体:$JSON设置文本 [] 0 Account %账%$
-体.0.GroupMemberListGetInactive::GroupMemberListGetInactive
-体.0.GroupId::%群号%
+体:@[
+    @{
+        Account::%账%
+        GroupMemberListGetInactive::GroupMemberListGetInactive
+        GroupId::%群号%
+    }
+]
 $请求 %体%$
 
 // 获取用户信息（账号基本信息与 Cookie，需开启安全密钥）
@@ -74,7 +82,11 @@ $请求 %体%$
 如果:%账%==
     返回
 如果尾
-体:$JSON设置文本 [] 0 Account %账%$
-体.0.UserInfoGet::UserInfoGet
+体:@[
+    @{
+        Account::%账%
+        UserInfoGet::UserInfoGet
+    }
+]
 $请求 %体%$
 

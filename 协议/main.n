@@ -168,9 +168,13 @@ $字典写 %响应字典% %序% %原.data%$
 如果:%账%==
     返回
 如果尾
-体:$JSON设置文本 [] 0 Account %账%$
-体.0.GroupListGet::GroupListGet
-体.0.GroupId::0
+体:@[
+    @{
+        Account::%账%
+        GroupListGet::GroupListGet
+        GroupId::0
+    }
+]
 $调试日志 获取群列表 账号=%账%$
 果:$请求 %体%$
 $调试日志 群列表=%果%$
@@ -182,7 +186,7 @@ $调试日志 群列表=%果%$
 $调试日志 同步 版本=%原.data.version% 平台=%原.data.platform% 账号=%列%$
 如果:%列%!=
     连接账号:%列%
-    secluded当前Account:%列%
+    secluded.Account:%列%
 如果尾
 名:%列%
 如果:%名%==
@@ -209,13 +213,15 @@ QQ:%空%
 MsgId,Op:%空%
 robot,Robot:%机%
 data,GolineMode:%空%
-secluded当前Account:%机%
-secluded当前MsgId:%空%
-secluded当前Friend:%空%
-secluded当前Temp:%空%
-secluded当前GroupId:%空%
-secluded当前Uin:%空%
-secluded图片:[]
+secluded:@{
+    Account:%机%
+    MsgId:
+    Friend:
+    Temp:
+    GroupId:
+    Uin:
+    图片:[]
+}
 $跑词库 启动 - 系统 [] []$
 
 // [系统]推送：System=System 且 InstantPush=InstantPush；%data% 为推送 Json。
@@ -235,7 +241,7 @@ MsgId:
 Op:
 robot,Robot:%机%
 GolineMode:%头.GolineMode%
-secluded当前Account:%机%
+secluded.Account:%机%
 $跑词库 推送 - 系统 [] []$
 
 // 解析 PushOicqMsg 的 data 数组 → 正文 / 群事件 → 注入变量 → 执行用户词库 → 回复。
@@ -376,13 +382,15 @@ try=错:
     robot,Robot:%机%
     data:%数%
     GolineMode:%灰%
-    secluded当前Account:%机%
-    secluded当前MsgId:%中%
-    secluded当前Friend:%友%
-    secluded当前Temp:%临%
-    secluded当前GroupId:%目%
-    secluded当前Uin:%号%
-    secluded图片:%图%
+    secluded:@{
+        Account:%机%
+        MsgId:%中%
+        Friend:%友%
+        Temp:%临%
+        GroupId:%目%
+        Uin:%号%
+        图片:%图%
+    }
     $调试日志 消息 来源=%源% 群=%目% QQ=%号% 文=%文%$
     如果:%事%==true
         $跑词库 %文% %目% 群事件 %艾% %名%$
@@ -467,9 +475,24 @@ j:0
 如果:%有%==true
     忽:$执.注入函数 %f%$
 如果尾
-执上下文:{"来源":%来源%,"群号":%群号%,"QQ":%QQ%,"qq":%qq%,"昵称":%昵称%,"主人":%主人%,"MsgId":%MsgId%,"Op":%Op%,"robot":%robot%,"Robot":%Robot%}
+执上下文:@{
+    来源:%来源%
+    群号:%群号%
+    QQ:%QQ%
+    qq:%qq%
+    昵称:%昵称%
+    主人:%主人%
+    MsgId:%MsgId%
+    Op:%Op%
+    robot:%robot%
+    Robot:%Robot%
+}
 $执.设置变量 %执上下文%$
-执附加:{"data":%data%,"GolineMode":%GolineMode%,"secluded当前Account":%secluded当前Account%,"secluded当前MsgId":%secluded当前MsgId%,"secluded当前Friend":%secluded当前Friend%,"secluded当前Temp":%secluded当前Temp%,"secluded当前GroupId":%secluded当前GroupId%,"secluded当前Uin":%secluded当前Uin%,"secluded图片":%secluded图片%}
+执附加:@{
+    data:%data%
+    GolineMode:%GolineMode%
+    secluded:%secluded%
+}
 $执.设置变量 %执附加%$
 艾长:$JSON长度 %艾%$
 n:0
@@ -517,14 +540,16 @@ $回复 %出%$
 如果:%文%==
     返回
 如果尾
-账:%secluded当前Account%
-伙:%secluded当前Friend%
-临:%secluded当前Temp%
-群:%secluded当前GroupId%
-员:%secluded当前Uin%
-号:%secluded当前MsgId%
-头:$JSON设置文本 {} Account %账%$
-头.MsgId::%号%
+账:%secluded.Account%
+伙:%secluded.Friend%
+临:%secluded.Temp%
+群:%secluded.GroupId%
+员:%secluded.Uin%
+号:%secluded.MsgId%
+头:@{
+    Account::%账%
+    MsgId::%号%
+}
 如果:%伙%!=
     头.Friend::Friend
     头.Uin::%员%
@@ -556,16 +581,19 @@ $发体 %体%$
 如果尾
 体:$JSON追加 [] %头%$
 如果:%文%!=
-    行:$JSON设置文本 {} Text %文%$
-    体+:%行%
+    体+:@{
+        Text::%文%
+    }
 如果尾
 如果:%艾%!=
-    行:$JSON设置文本 {} AtUin %艾%$
-    体+:%行%
+    体+:@{
+        AtUin::%艾%
+    }
 如果尾
 如果:%图%!=
-    行:$JSON设置文本 {} Img %图%$
-    体+:%行%
+    体+:@{
+        Img::%图%
+    }
 如果尾
 %体%
 
@@ -684,7 +712,7 @@ connected:%连%
 
 // 当前发送账号：优先本次消息账号，其次连接账号。
 [函数]当前账号
-果:%secluded当前Account%
+果:%secluded.Account%
 如果:%果%==
     果:%连接账号%
 如果尾

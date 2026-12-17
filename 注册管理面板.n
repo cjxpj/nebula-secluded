@@ -39,13 +39,16 @@ $状态JSON$
 如果尾
 沙箱:1
 沙箱记录:[]
-secluded当前Account:10000
-secluded当前MsgId:0
-secluded当前Friend:%如%
-secluded当前Temp:false
-secluded当前GroupId:%群%
-secluded当前Uin:%用%
-secluded图片,件表:[]
+secluded:@{
+    Account:10000
+    MsgId:0
+    Friend:%如%
+    Temp:false
+    GroupId:%群%
+    Uin:%用%
+    图片:[]
+}
+件表:[]
 如果:%件%!=
     件表+:%件%
 否则
