@@ -64,9 +64,12 @@ $发体 %体%$
 ]
 $发体 %体%$
 
-// 获取好友列表
+// 获取好友列表 [刷新]
 @$机器人函数$
-[函数]获取好友列表
+[函数]获取好友列表 刷新=
+如果:%刷新%==false
+    刷新:
+如果尾
 账:$当前账号$
 如果:%账%==
     返回
@@ -75,6 +78,109 @@ $发体 %体%$
     @{
         Account::%账%
         FriendListGet::FriendListGet
+    }
+]
+如果:%刷新%!=
+    体.0.Refresh::Refresh
+如果尾
+$请求 %体%$
+
+// 好友申请处理 <Uid或QQ> <agree|refuse|ignore|同意|拒绝|忽略>
+@$机器人函数$
+[函数]好友申请处理 Uid 操作
+如果:%Uid%==
+    返回
+如果尾
+键:
+匹配:%操作%
+如果是:agree
+    键:Agree
+如果是:Agree
+    键:Agree
+如果是:yes
+    键:Agree
+如果是:Yes
+    键:Agree
+如果是:同意
+    键:Agree
+如果是:通过
+    键:Agree
+如果是:refuse
+    键:Refuse
+如果是:Refuse
+    键:Refuse
+如果是:no
+    键:Refuse
+如果是:No
+    键:Refuse
+如果是:拒绝
+    键:Refuse
+如果是:ignore
+    键:Ignore
+如果是:Ignore
+    键:Ignore
+如果是:忽略
+    键:Ignore
+结束
+如果:%键%==
+    返回
+如果尾
+账:$当前账号$
+体:@[
+    @{
+        Account::%账%
+        FriendNotify::FriendNotify
+        Uid::%Uid%
+    }
+]
+体:$JSON设置文本 %体% 0 %键% %键%$
+$发体 %体%$
+
+// 好友拍一拍 <QQ>
+@$机器人函数$
+[函数]好友拍一拍 QQ
+如果:%QQ%==
+    返回
+如果尾
+账:$当前账号$
+体:@[
+    @{
+        Account::%账%
+        Friend::Friend
+        Uin::%QQ%
+        FriendBeatABeat::FriendBeatABeat
+    }
+]
+$发体 %体%$
+
+// 获取好友禁用列表：主程序好友管理里被关闭的好友
+@$机器人函数$
+[函数]获取好友禁用列表
+账:$当前账号$
+体:@[
+    @{
+        Account::%账%
+        FriendListDisable::FriendListDisable
+        Get::Get
+    }
+]
+$请求 %体%$
+
+// 获取好友消息缓存 <QQ> <消息ID>
+@$机器人函数$
+[函数]获取好友消息缓存 QQ 消息ID
+如果:%QQ%==
+    返回
+如果尾
+如果:%消息ID%==
+    返回
+如果尾
+账:$当前账号$
+体:@[
+    @{
+        Account::%账%
+        Uin::%QQ%
+        FriendMsgCacheGet::%消息ID%
     }
 ]
 $请求 %体%$

@@ -16,6 +16,7 @@ $引入 @/协议$
 .昵称:
 .主人:
 .MsgId:
+.Mid:
 .Op:
 .robot:
 .Robot:
