@@ -186,6 +186,7 @@
   let groupsLoading = false
   let groupsFailed = false
   let selectedAccount = ''
+  let connected = false
   async function load() {
     try {
       const data = await api({ type: 'get_secluded' })
@@ -199,9 +200,12 @@
     }
   }
   let statusBusy = false
-  function setStatus(connected) {
+  function setStatus(ok) {
+    const was = connected
+    connected = Boolean(ok)
     $('statusbar').className = 'statusbar ' + (connected ? 'on' : 'off')
     $('statusText').textContent = connected ? '已连接' : '未连接'
+    if (connected && !was) refreshActiveTab()
   }
   async function refreshStatus() {
     if (statusBusy) return
@@ -214,6 +218,10 @@
     } finally {
       statusBusy = false
     }
+  }
+  function refreshActiveTab() {
+    if (activeTab === 'accounts') loadAccounts()
+    else if (activeTab === 'groups') loadGroups()
   }
   function payload() {
     return { open: $('open').checked, dic: $('dic').value, address: $('address').value, token: $('token').value, debug: $('debug').checked }
@@ -260,6 +268,10 @@
     $('accountDefOn').classList.toggle('on', accountDefault === true)
     $('accountDefOff').classList.toggle('on', accountDefault === false)
     const box = $('accountList')
+    if (!connected) {
+      box.innerHTML = empty('未连接，上线后自动加载账号列表')
+      return
+    }
     if (accountsFailed) {
       box.innerHTML = empty('账号列表加载失败，请检查后端服务是否正常运行')
       return
@@ -292,6 +304,13 @@
   }
   async function loadAccounts() {
     if (accountsLoading) return
+    if (!connected) {
+      accounts = []
+      accountsLoaded = false
+      accountsFailed = false
+      renderAccounts()
+      return
+    }
     accountsLoading = true
     accountsFailed = false
     try {
@@ -326,6 +345,10 @@
     $('groupDefOn').classList.toggle('on', groupDefault === true)
     $('groupDefOff').classList.toggle('on', groupDefault === false)
     const box = $('groupList')
+    if (!connected) {
+      box.innerHTML = empty('未连接，上线后自动加载群列表')
+      return
+    }
     if (groupsFailed) {
       box.innerHTML = empty('群列表加载失败，请检查后端服务是否正常运行')
       return
@@ -370,6 +393,13 @@
   }
   async function loadGroups() {
     if (groupsLoading) return
+    if (!connected) {
+      sections = []
+      groupsLoaded = false
+      groupsFailed = false
+      renderGroups()
+      return
+    }
     groupsLoading = true
     groupsFailed = false
     try {
