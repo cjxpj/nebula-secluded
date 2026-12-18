@@ -64,6 +64,10 @@
   .item-list{display:flex;flex-direction:column;gap:8px}
   .item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--nb-bg);box-shadow:0 1px 2px rgba(0,0,0,.03),0 8px 20px -18px rgba(0,0,0,.3);transition:opacity .2s,background .2s}
   .item.off{opacity:.6}
+  .avatar{position:relative;width:38px;height:38px;flex:none;border-radius:50%;overflow:hidden;background:var(--nb-fill);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--nb-muted)}
+  .avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .avatar.group-avatar{border-radius:10px}
+  .select-avatar{width:26px;height:26px;font-size:10px}
   .item-main{flex:1;min-width:0}
   .item-name{display:flex;align-items:center;gap:8px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .item-sub{font-size:12px;color:var(--nb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -131,6 +135,7 @@
   <div id="groupsView" class="view" style="display:none">
     <div class="toolbar">
       <label class="select-wrap">机器人账号
+        <span class="avatar select-avatar" id="groupAccountAvatar"></span>
         <select id="groupAccount"></select>
       </label>
       <button id="groupRefresh" class="btn small" type="button">刷新群列表</button>
@@ -271,10 +276,15 @@
       const on = isOn(it.enabled)
       const conn = isOn(it.connected)
       const account = it.account || ''
+      const name = it.name || account
+      const avatar = it.avatar || `https://q1.qlogo.cn/g?b=qq&nk=${encodeURIComponent(account)}&s=100`
+      const fallback = esc((name || '?').slice(0, 1))
+      const sub = `${it.name && it.name !== account ? account + ' · ' : ''}机器人账号 · ${on ? '已启用' : '已关闭'}`
       return `<div class="item${on ? '' : ' off'}">
+        <div class="avatar"><span>${fallback}</span>${avatar ? `<img src="${esc(avatar)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</div>
         <div class="item-main">
-          <div class="item-name">${esc(account)}${conn ? '<span class="tag">当前在线</span>' : ''}</div>
-          <div class="item-sub">机器人账号 · ${on ? '已启用' : '已关闭'}</div>
+          <div class="item-name">${esc(name)}${conn ? '<span class="tag">当前在线</span>' : ''}</div>
+          <div class="item-sub">${esc(sub)}</div>
         </div>
         <label class="sw"><input type="checkbox" data-act="account" data-account="${esc(account)}" ${on ? 'checked' : ''}><span class="track"><span class="thumb"></span><span class="txt t-on">启用</span><span class="txt t-off">关闭</span></span></label>
       </div>`
@@ -306,7 +316,11 @@
       selectedAccount = conn ? (conn.account || '') : (accountsInSections[0] || '')
     }
     sel.innerHTML = accountsInSections.length
-      ? sections.map((s) => `<option value="${esc(s.account || '')}">${esc(s.account || '')}${isOn(s.connected) ? '（当前在线）' : ''}</option>`).join('')
+      ? sections.map((s) => {
+        const acc = s.account || ''
+        const label = s.name && s.name !== acc ? `${s.name} (${acc})` : acc
+        return `<option value="${esc(acc)}">${esc(label)}${isOn(s.connected) ? '（当前在线）' : ''}</option>`
+      }).join('')
       : '<option value="">暂无账号</option>'
     sel.value = selectedAccount
     $('groupDefOn').classList.toggle('on', groupDefault === true)
@@ -324,6 +338,11 @@
     const groups = sec && Array.isArray(sec.groups) ? sec.groups : []
     $('groupCount').textContent = groups.length + ' 个群'
     $('groupRefresh').disabled = !selectedAccount
+    const accountAvatar = (sec && sec.avatar) || (selectedAccount ? `https://q1.qlogo.cn/g?b=qq&nk=${encodeURIComponent(selectedAccount)}&s=100` : '')
+    const accountLabel = (sec && sec.name) || selectedAccount
+    $('groupAccountAvatar').innerHTML = selectedAccount
+      ? `<span>${esc((accountLabel || '?').slice(0, 1))}</span>${accountAvatar ? `<img src="${esc(accountAvatar)}" alt="" loading="lazy" onerror="this.remove()">` : ''}`
+      : ''
     if (!sec) {
       box.innerHTML = empty('还没有机器人账号，机器人上线后会自动出现在这里')
       return
@@ -336,8 +355,11 @@
       const on = isOn(it.enabled)
       const id = it.id || ''
       const name = it.name || id
+      const avatar = it.avatar || `https://p.qlogo.cn/gh/${encodeURIComponent(id)}/${encodeURIComponent(id)}/100`
+      const fallback = esc((name || '?').slice(0, 1))
       const sub = [id, it.people ? `${it.people} 人` : '', sec.enabled === false || sec.enabled === 'false' ? '账号已关闭' : ''].filter(Boolean).join(' · ')
       return `<div class="item${on ? '' : ' off'}">
+        <div class="avatar group-avatar"><span>${fallback}</span>${avatar ? `<img src="${esc(avatar)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</div>
         <div class="item-main">
           <div class="item-name" title="${esc(name)}">${esc(name)}</div>
           <div class="item-sub" title="${esc(sub)}">${esc(sub)}</div>

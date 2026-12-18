@@ -128,9 +128,11 @@ _:$临时写 secluded沙箱 0$
     messages:%记%
 }
 
-// 面板账号项：账号、开关状态与当前连接标记。
+// 面板账号项：账号、昵称、头像、开关状态与当前连接标记。
 [JSON]面板账号项
 account=文本:
+name=文本:
+avatar=文本:
 enabled:true
 connected:false
 
@@ -140,16 +142,19 @@ status=文本:ok
 accounts=?
 default_enabled:true
 
-// 面板群项：群号、群名、人数与开关状态。
+// 面板群项：群号、群名、头像、人数与开关状态。
 [JSON]面板群项
 id=文本:
 name=文本:
+avatar=文本:
 people=文本:
 enabled:true
 
 // 面板群分组：按账号分组的群清单。
 [JSON]面板群分组
 account=文本:
+name=文本:
+avatar=文本:
 enabled:true
 connected:false
 groups=?
@@ -178,8 +183,12 @@ i:0
     如果:%账%==%连%&&%在线%==true
         连标:true
     如果尾
+    头像:https://q1.qlogo.cn/g?b=qq&nk=%账%&s=100
+    名:$账号名读 %账%$
     列+:@面板账号项{
         account::%账%
+        name::%名%
+        avatar::%头像%
         enabled:%启%
         connected:%连标%
     }
@@ -287,16 +296,22 @@ i:0
             名:%项.GroupName%
             人数:%项.People%
             群启:$群启用 %账% %群号%$
+            群头像:https://p.qlogo.cn/gh/%群号%/%群号%/100
             群列+:@面板群项{
                 id::%群号%
                 name::%名%
+                avatar::%群头像%
                 people::%人数%
                 enabled:%群启%
             }
         如果尾
     结束
+    账号头像:https://q1.qlogo.cn/g?b=qq&nk=%账%&s=100
+    账号名:$账号名读 %账%$
     段列+:@面板群分组{
         account::%账%
+        name::%账号名%
+        avatar::%账号头像%
         enabled:%启%
         connected:%连标%
         groups:%群列%
