@@ -9,30 +9,30 @@
   @keyframes floatB{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(52px,-36px,0) scale(1.1)}}
   @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
   @keyframes toastIn{from{opacity:0;transform:translate(-50%,-14px) scale(.96)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
-  .shell{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;animation:rise .4s cubic-bezier(.22,1,.36,1) both}
-  .topbar{position:absolute;top:0;right:0;z-index:2;animation:rise .45s .04s cubic-bezier(.22,1,.36,1) both}
-  .statusbar{position:absolute;top:0;left:0;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--nb-bg);box-shadow:0 1px 2px rgba(0,0,0,.03),0 8px 20px -16px rgba(0,0,0,.3);font-size:12.5px;color:var(--nb-muted);user-select:none;animation:rise .45s .04s cubic-bezier(.22,1,.36,1) both}
+  .shell{position:relative;z-index:1;flex:1;width:100%;max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:18px;animation:rise .4s cubic-bezier(.22,1,.36,1) both}
+  .topline{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .statusbar{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--nb-bg);box-shadow:0 1px 2px rgba(0,0,0,.03),0 8px 20px -16px rgba(0,0,0,.3);font-size:12.5px;color:var(--nb-muted);user-select:none}
   .statusbar .dot{width:8px;height:8px;border-radius:50%;background:var(--nb-border);transition:background .2s,box-shadow .2s}
   .statusbar.on{color:var(--nb-fg)}
   .statusbar.on .dot{background:var(--nb-success);box-shadow:0 0 0 3px rgba(34,197,94,.18)}
   .statusbar.off .dot{background:var(--nb-danger);box-shadow:0 0 0 3px rgba(239,68,68,.15)}
-  .board{width:100%;max-width:520px;display:flex;flex-direction:column;gap:20px}
+  .tabbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .tabs{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--nb-fill);width:fit-content}
+  .tab{padding:7px 16px;border:0;border-radius:9px;background:transparent;color:var(--nb-muted);font:inherit;font-weight:500;font-size:13px;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+  .tab:hover{color:var(--nb-fg)}
+  .tab.active{background:var(--nb-bg-overlay);color:var(--nb-fg);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  .view{display:flex;flex-direction:column;gap:16px;animation:rise .35s cubic-bezier(.22,1,.36,1) both}
+  .config-view{max-width:560px;width:100%;margin:0 auto}
   .grid{display:flex;flex-direction:column;gap:16px}
-  .field{display:flex;flex-direction:column;gap:8px;min-width:0;animation:rise .45s cubic-bezier(.22,1,.36,1) both}
-  .field:nth-child(1){animation-delay:.04s}
-  .field:nth-child(2){animation-delay:.08s}
-  .field:nth-child(3){animation-delay:.12s}
-  .field:nth-child(4){animation-delay:.16s}
-  .field:nth-child(5){animation-delay:.2s}
-  .field:nth-child(6){animation-delay:.24s}
-  .field:nth-child(n+7){animation-delay:.28s}
+  .field{display:flex;flex-direction:column;gap:8px;min-width:0}
   .field>label{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--nb-fg-regular);letter-spacing:.2px}
   .field>label::before{content:"";width:3px;height:12px;border-radius:2px;background:var(--nb-accent);opacity:.85}
   .ctrl{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
-  input[type=text],input[type=password]{width:100%;padding:10px 12px;border:1px solid transparent;border-radius:9px;background:var(--nb-fill);color:var(--nb-fg);font:inherit;outline:none;transition:background .2s,border-color .2s,box-shadow .2s}
+  input[type=text],input[type=password],select{width:100%;padding:10px 12px;border:1px solid transparent;border-radius:9px;background:var(--nb-fill);color:var(--nb-fg);font:inherit;outline:none;transition:background .2s,border-color .2s,box-shadow .2s}
+  select{cursor:pointer;min-width:180px}
   input::placeholder{color:var(--nb-muted);opacity:.75}
-  input[type=text]:hover,input[type=password]:hover{border-color:var(--nb-border)}
-  input[type=text]:focus,input[type=password]:focus{background:var(--nb-bg-overlay);border-color:var(--nb-accent);box-shadow:0 0 0 3px rgba(64,158,255,.16)}
+  input[type=text]:hover,input[type=password]:hover,select:hover{border-color:var(--nb-border)}
+  input[type=text]:focus,input[type=password]:focus,select:focus{background:var(--nb-bg-overlay);border-color:var(--nb-accent);box-shadow:0 0 0 3px rgba(64,158,255,.16)}
   .sw{position:relative;display:inline-flex;cursor:pointer;user-select:none;flex:none}
   .sw input{position:absolute;opacity:0;width:0;height:0}
   .track{position:relative;display:block;width:50px;height:24px;border-radius:12px;background:var(--nb-muted);transition:background .25s;cursor:pointer;user-select:none}
@@ -45,28 +45,54 @@
   .sw input:checked + .track .t-on{opacity:1}
   .sw input:checked + .track .t-off{opacity:0}
   .sw input:focus-visible + .track{box-shadow:0 0 0 3px rgba(64,158,255,.2)}
-  .actions{display:flex;gap:12px;justify-content:flex-end;padding-top:2px;animation:rise .45s .32s both}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 18px;border:0;border-radius:9px;background:var(--nb-fill);color:var(--nb-fg);font:inherit;font-weight:500;cursor:pointer;white-space:nowrap;position:relative;overflow:hidden;transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s,background .2s,opacity .2s}
+  .actions{display:flex;gap:12px;justify-content:flex-end;padding-top:2px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 18px;border:0;border-radius:9px;background:var(--nb-fill);color:var(--nb-fg);font:inherit;font-weight:500;cursor:pointer;white-space:nowrap;position:relative;overflow:hidden;transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s,background .2s,opacity .2s,color .2s}
   .btn:hover:not(:disabled){transform:translateY(-1px);background:var(--nb-border);box-shadow:0 8px 18px -12px rgba(0,0,0,.35)}
   .btn.primary{border:0;background:var(--nb-accent);color:#fff;box-shadow:0 8px 18px -10px var(--nb-accent)}
   .btn.primary::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.35) 50%,transparent 75%);transform:translateX(-120%);transition:transform .65s ease}
   .btn.primary:hover:not(:disabled){background:var(--nb-accent);filter:brightness(1.06);box-shadow:0 12px 24px -10px var(--nb-accent)}
   .btn.primary:hover:not(:disabled)::before{transform:translateX(120%)}
+  .btn.small{padding:6px 12px;font-size:12.5px;border-radius:8px}
+  .btn.on{background:var(--nb-accent);color:#fff;box-shadow:0 6px 14px -10px var(--nb-accent)}
   .btn:active:not(:disabled){transform:translateY(0) scale(.97)}
   .btn:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+  .toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .select-wrap{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--nb-fg-regular)}
+  .summary{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .count{font-size:12.5px;color:var(--nb-muted)}
+  .actions-row{display:flex;gap:8px;flex-wrap:wrap}
+  .item-list{display:flex;flex-direction:column;gap:8px}
+  .item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--nb-bg);box-shadow:0 1px 2px rgba(0,0,0,.03),0 8px 20px -18px rgba(0,0,0,.3);transition:opacity .2s,background .2s}
+  .item.off{opacity:.6}
+  .item-main{flex:1;min-width:0}
+  .item-name{display:flex;align-items:center;gap:8px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .item-sub{font-size:12px;color:var(--nb-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tag{flex:none;padding:1px 7px;border-radius:999px;background:rgba(34,197,94,.16);color:var(--nb-success);font-size:11px;font-weight:500}
+  .tag.off{background:rgba(239,68,68,.14);color:var(--nb-danger)}
+  .empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:36px 16px;border-radius:12px;background:var(--nb-bg);color:var(--nb-muted);font-size:13px;text-align:center}
   .toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);padding:9px 18px;border-radius:10px;background:var(--nb-bg-overlay);box-shadow:0 12px 32px -12px rgba(0,0,0,.35);z-index:99;display:none;max-width:90%;animation:toastIn .28s cubic-bezier(.22,1,.36,1)}
   .toast.err{color:var(--nb-danger)}
-  @media(max-width:700px){body{padding:14px}.topbar{top:0;right:0}.actions .btn{flex:1}}
+  @media(max-width:700px){body{padding:14px}.actions .btn,.actions-row .btn{flex:1}.select-wrap{width:100%}select{flex:1;min-width:0}}
   @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 <div class="orb a"></div>
 <div class="orb b"></div>
 <div class="shell">
-  <div class="statusbar" id="statusbar"><span class="dot"></span><span id="statusText">检测中</span></div>
-  <div class="topbar">
-    <label class="sw"><input id="open" type="checkbox"><span class="track"><span class="thumb"></span><span class="txt t-on">启用</span><span class="txt t-off">关闭</span></span></label>
+  <div class="topline">
+    <div class="statusbar" id="statusbar"><span class="dot"></span><span id="statusText">检测中</span></div>
+    <div class="topbar">
+      <label class="sw"><input id="open" type="checkbox"><span class="track"><span class="thumb"></span><span class="txt t-on">启用</span><span class="txt t-off">关闭</span></span></label>
+    </div>
   </div>
-  <div class="board">
+  <div class="tabbar">
+    <div class="tabs">
+      <button class="tab active" type="button" data-tab="config">配置</button>
+      <button class="tab" type="button" data-tab="accounts">账号列表</button>
+      <button class="tab" type="button" data-tab="groups">群列表</button>
+    </div>
+    <button id="refreshBtn" class="btn small" type="button">刷新</button>
+  </div>
+  <div id="configView" class="view config-view">
     <div class="grid">
       <div class="field">
         <label>词库</label>
@@ -90,6 +116,36 @@
       <button id="save" class="btn primary" type="button">保存配置</button>
     </div>
   </div>
+  <div id="accountsView" class="view" style="display:none">
+    <div class="summary">
+      <span class="count" id="accountCount">0 个账号</span>
+      <div class="actions-row">
+        <button class="btn small" type="button" data-act="account-default" data-enabled="true" id="accountDefOn">新账号默认启用</button>
+        <button class="btn small" type="button" data-act="account-default" data-enabled="false" id="accountDefOff">新账号默认关闭</button>
+        <button class="btn small" type="button" data-act="account-all" data-enabled="true">一键启用</button>
+        <button class="btn small" type="button" data-act="account-all" data-enabled="false">一键关闭</button>
+      </div>
+    </div>
+    <div id="accountList" class="item-list"></div>
+  </div>
+  <div id="groupsView" class="view" style="display:none">
+    <div class="toolbar">
+      <label class="select-wrap">机器人账号
+        <select id="groupAccount"></select>
+      </label>
+      <button id="groupRefresh" class="btn small" type="button">刷新群列表</button>
+    </div>
+    <div class="summary">
+      <span class="count" id="groupCount">0 个群</span>
+      <div class="actions-row">
+        <button class="btn small" type="button" data-act="group-default" data-enabled="true" id="groupDefOn">新群默认启用</button>
+        <button class="btn small" type="button" data-act="group-default" data-enabled="false" id="groupDefOff">新群默认关闭</button>
+        <button class="btn small" type="button" data-act="group-all" data-enabled="true">一键启用</button>
+        <button class="btn small" type="button" data-act="group-all" data-enabled="false">一键关闭</button>
+      </div>
+    </div>
+    <div id="groupList" class="item-list"></div>
+  </div>
 </div>
 <div id="toast" class="toast"></div>
 <script>
@@ -106,6 +162,25 @@
     clearTimeout(toastTimer)
     toastTimer = setTimeout(() => { el.style.display = 'none' }, 2500)
   }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+  }
+  function empty(text) {
+    return `<div class="empty"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5h.01"/></svg><span>${esc(text)}</span></div>`
+  }
+  function isOn(v) { return v === true || v === 'true' }
+  let activeTab = 'config'
+  let accounts = []
+  let accountDefault = true
+  let accountsLoaded = false
+  let accountsLoading = false
+  let accountsFailed = false
+  let sections = []
+  let groupDefault = true
+  let groupsLoaded = false
+  let groupsLoading = false
+  let groupsFailed = false
+  let selectedAccount = ''
   async function load() {
     try {
       const data = await api({ type: 'get_secluded' })
@@ -135,16 +210,35 @@
       statusBusy = false
     }
   }
+  function payload() {
+    return { open: $('open').checked, dic: $('dic').value, address: $('address').value, token: $('token').value, debug: $('debug').checked }
+  }
+  async function saveConfig(silent) {
+    await api({ type: 'save_secluded', data: payload() })
+    if (!silent) toast('配置已保存')
+    await new Promise((r) => setTimeout(r, 300))
+    await refreshStatus()
+  }
+  async function saveOnToggle(el) {
+    el.disabled = true
+    try {
+      await saveConfig(true)
+      toast($('open').checked ? '已启用' : '已关闭')
+    } catch (e) {
+      toast('保存配置失败：' + (e?.message || e), true)
+      await load()
+    } finally {
+      el.disabled = false
+    }
+  }
+  $('open').addEventListener('change', () => saveOnToggle($('open')))
+  $('debug').addEventListener('change', () => saveOnToggle($('debug')))
   $('save').onclick = async () => {
     const btn = $('save')
     btn.disabled = true
     try {
-      await api({
-        type: 'save_secluded',
-        data: { open: $('open').checked, dic: $('dic').value, address: $('address').value, token: $('token').value, debug: $('debug').checked },
-      })
+      await saveConfig(false)
       toast('配置已保存')
-      refreshStatus()
     } catch (e) {
       toast('保存配置失败：' + (e?.message || e), true)
     } finally {
@@ -155,6 +249,250 @@
     const dic = $('dic').value.trim()
     if (!dic) return toast('请先填写词库路径', true)
     if (nebula.openSandbox) nebula.openSandbox({ section: dic.replace(/^\/+|\/+$/g, '') || 'secluded', dic, bot_name: 'Secluded 机器人' }, 'secluded')
+  }
+  function renderAccounts() {
+    $('accountCount').textContent = accounts.length + ' 个账号'
+    $('accountDefOn').classList.toggle('on', accountDefault === true)
+    $('accountDefOff').classList.toggle('on', accountDefault === false)
+    const box = $('accountList')
+    if (accountsFailed) {
+      box.innerHTML = empty('账号列表加载失败，请检查后端服务是否正常运行')
+      return
+    }
+    if (!accountsLoaded) {
+      box.innerHTML = empty('正在加载账号列表…')
+      return
+    }
+    if (!accounts.length) {
+      box.innerHTML = empty('还没有账号，机器人上线后会自动出现在这里')
+      return
+    }
+    box.innerHTML = accounts.map((it) => {
+      const on = isOn(it.enabled)
+      const conn = isOn(it.connected)
+      const account = it.account || ''
+      return `<div class="item${on ? '' : ' off'}">
+        <div class="item-main">
+          <div class="item-name">${esc(account)}${conn ? '<span class="tag">当前在线</span>' : ''}</div>
+          <div class="item-sub">机器人账号 · ${on ? '已启用' : '已关闭'}</div>
+        </div>
+        <label class="sw"><input type="checkbox" data-act="account" data-account="${esc(account)}" ${on ? 'checked' : ''}><span class="track"><span class="thumb"></span><span class="txt t-on">启用</span><span class="txt t-off">关闭</span></span></label>
+      </div>`
+    }).join('')
+  }
+  async function loadAccounts() {
+    if (accountsLoading) return
+    accountsLoading = true
+    accountsFailed = false
+    try {
+      const data = await api({ type: 'secluded_account_list' })
+      accounts = Array.isArray(data?.accounts) ? data.accounts : []
+      accountDefault = !(data && (data.default_enabled === false || data.default_enabled === 'false'))
+      accountsLoaded = true
+      renderAccounts()
+    } catch (e) {
+      accountsFailed = true
+      renderAccounts()
+      toast('获取账号列表失败：' + (e?.message || e), true)
+    } finally {
+      accountsLoading = false
+    }
+  }
+  function renderGroups() {
+    const sel = $('groupAccount')
+    const accountsInSections = sections.map((s) => s.account || '')
+    if (!accountsInSections.includes(selectedAccount)) {
+      const conn = sections.find((s) => isOn(s.connected))
+      selectedAccount = conn ? (conn.account || '') : (accountsInSections[0] || '')
+    }
+    sel.innerHTML = accountsInSections.length
+      ? sections.map((s) => `<option value="${esc(s.account || '')}">${esc(s.account || '')}${isOn(s.connected) ? '（当前在线）' : ''}</option>`).join('')
+      : '<option value="">暂无账号</option>'
+    sel.value = selectedAccount
+    $('groupDefOn').classList.toggle('on', groupDefault === true)
+    $('groupDefOff').classList.toggle('on', groupDefault === false)
+    const box = $('groupList')
+    if (groupsFailed) {
+      box.innerHTML = empty('群列表加载失败，请检查后端服务是否正常运行')
+      return
+    }
+    if (!groupsLoaded) {
+      box.innerHTML = empty('正在加载群列表…')
+      return
+    }
+    const sec = sections.find((s) => (s.account || '') === selectedAccount)
+    const groups = sec && Array.isArray(sec.groups) ? sec.groups : []
+    $('groupCount').textContent = groups.length + ' 个群'
+    $('groupRefresh').disabled = !selectedAccount
+    if (!sec) {
+      box.innerHTML = empty('还没有机器人账号，机器人上线后会自动出现在这里')
+      return
+    }
+    if (!groups.length) {
+      box.innerHTML = empty('该账号还没有群列表缓存，上线后会自动拉取，也可点击「刷新群列表」')
+      return
+    }
+    box.innerHTML = groups.map((it) => {
+      const on = isOn(it.enabled)
+      const id = it.id || ''
+      const name = it.name || id
+      const sub = [id, it.people ? `${it.people} 人` : '', sec.enabled === false || sec.enabled === 'false' ? '账号已关闭' : ''].filter(Boolean).join(' · ')
+      return `<div class="item${on ? '' : ' off'}">
+        <div class="item-main">
+          <div class="item-name" title="${esc(name)}">${esc(name)}</div>
+          <div class="item-sub" title="${esc(sub)}">${esc(sub)}</div>
+        </div>
+        <label class="sw"><input type="checkbox" data-act="group" data-account="${esc(selectedAccount)}" data-group="${esc(id)}" ${on ? 'checked' : ''}><span class="track"><span class="thumb"></span><span class="txt t-on">启用</span><span class="txt t-off">关闭</span></span></label>
+      </div>`
+    }).join('')
+  }
+  async function loadGroups() {
+    if (groupsLoading) return
+    groupsLoading = true
+    groupsFailed = false
+    try {
+      const data = await api({ type: 'secluded_group_list' })
+      sections = Array.isArray(data?.sections) ? data.sections : []
+      groupDefault = !(data && (data.default_enabled === false || data.default_enabled === 'false'))
+      groupsLoaded = true
+      renderGroups()
+    } catch (e) {
+      groupsFailed = true
+      renderGroups()
+      toast('获取群列表失败：' + (e?.message || e), true)
+    } finally {
+      groupsLoading = false
+    }
+  }
+  function switchTab(tab) {
+    activeTab = tab
+    document.querySelectorAll('.tab').forEach((el) => el.classList.toggle('active', el.dataset.tab === tab))
+    $('configView').style.display = tab === 'config' ? '' : 'none'
+    $('accountsView').style.display = tab === 'accounts' ? '' : 'none'
+    $('groupsView').style.display = tab === 'groups' ? '' : 'none'
+    if (tab === 'accounts') loadAccounts()
+    else if (tab === 'groups') loadGroups()
+    else load()
+  }
+  document.querySelectorAll('.tab').forEach((tab) => {
+    tab.onclick = () => switchTab(tab.dataset.tab)
+  })
+  $('refreshBtn').onclick = () => {
+    if (activeTab === 'accounts') loadAccounts()
+    else if (activeTab === 'groups') loadGroups()
+    else load()
+  }
+  $('accountList').onchange = async (ev) => {
+    const inp = ev.target
+    if (!inp || inp.dataset.act !== 'account') return
+    const account = inp.dataset.account
+    const enabled = inp.checked
+    const prev = !enabled
+    inp.disabled = true
+    try {
+      await api({ type: 'secluded_account_toggle', data: { account, enabled } })
+      const item = accounts.find((x) => (x.account || '') === account)
+      if (item) item.enabled = enabled
+      renderAccounts()
+      toast(`账号 ${account} 已${enabled ? '启用' : '关闭'}`)
+    } catch (e) {
+      inp.checked = prev
+      inp.disabled = false
+      toast('切换失败：' + (e?.message || e), true)
+    }
+  }
+  $('accountsView').onclick = async (ev) => {
+    const btn = ev.target.closest('button[data-act]')
+    if (!btn || btn.disabled) return
+    const act = btn.dataset.act
+    const enabled = btn.dataset.enabled === 'true'
+    btn.disabled = true
+    try {
+      if (act === 'account-default') {
+        await api({ type: 'secluded_account_default_set', data: { enabled } })
+        accountDefault = enabled
+        renderAccounts()
+        toast(`新账号默认${enabled ? '启用' : '关闭'}已设置`)
+      } else if (act === 'account-all') {
+        await api({ type: 'secluded_account_toggle_all', data: { enabled } })
+        accounts.forEach((x) => { x.enabled = enabled })
+        renderAccounts()
+        toast(`已一键${enabled ? '启用' : '关闭'}全部账号`)
+      }
+    } catch (e) {
+      renderAccounts()
+      toast('操作失败：' + (e?.message || e), true)
+    } finally {
+      btn.disabled = false
+    }
+  }
+  $('groupAccount').onchange = () => {
+    selectedAccount = $('groupAccount').value
+    renderGroups()
+  }
+  $('groupList').onchange = async (ev) => {
+    const inp = ev.target
+    if (!inp || inp.dataset.act !== 'group') return
+    const account = inp.dataset.account || selectedAccount
+    const group = inp.dataset.group
+    const enabled = inp.checked
+    const prev = !enabled
+    inp.disabled = true
+    try {
+      await api({ type: 'secluded_group_toggle', data: { account, group, enabled } })
+      const sec = sections.find((s) => (s.account || '') === account)
+      const item = sec && (sec.groups || []).find((x) => (x.id || '') === group)
+      if (item) item.enabled = enabled
+      renderGroups()
+      toast(`群 ${group} 已${enabled ? '启用' : '关闭'}`)
+    } catch (e) {
+      inp.checked = prev
+      inp.disabled = false
+      toast('切换失败：' + (e?.message || e), true)
+    }
+  }
+  $('groupsView').onclick = async (ev) => {
+    const btn = ev.target.closest('button[data-act]')
+    if (!btn || btn.disabled) return
+    const act = btn.dataset.act
+    const enabled = btn.dataset.enabled === 'true'
+    const sec = sections.find((s) => (s.account || '') === selectedAccount)
+    if (!sec) return
+    btn.disabled = true
+    try {
+      if (act === 'group-default') {
+        await api({ type: 'secluded_group_default_set', data: { enabled } })
+        groupDefault = enabled
+        renderGroups()
+        toast(`新群默认${enabled ? '启用' : '关闭'}已设置`)
+      } else if (act === 'group-all') {
+        await api({ type: 'secluded_group_toggle_all', data: { account: selectedAccount, enabled } })
+        ;(sec.groups || []).forEach((x) => { x.enabled = enabled })
+        renderGroups()
+        toast(`已一键${enabled ? '启用' : '关闭'}全部群`)
+      }
+    } catch (e) {
+      renderGroups()
+      toast('操作失败：' + (e?.message || e), true)
+    } finally {
+      btn.disabled = false
+    }
+  }
+  $('groupRefresh').onclick = async () => {
+    const btn = $('groupRefresh')
+    if (!selectedAccount) return toast('请先选择机器人账号', true)
+    btn.disabled = true
+    btn.textContent = '刷新中…'
+    try {
+      await api({ type: 'secluded_group_refresh', data: { account: selectedAccount } })
+      toast('群列表已刷新')
+      await loadGroups()
+    } catch (e) {
+      toast('刷新失败：' + (e?.message || e), true)
+    } finally {
+      btn.disabled = false
+      btn.textContent = '刷新群列表'
+    }
   }
   await load()
   await refreshStatus()

@@ -2,15 +2,9 @@ $引入 @/协议$
 
 // 初始化：声明库模块状态并读取 Secluded 配置。
 [f]初始化
-.连接句柄:
-.连接中:false
-.连接账号:
 .已启动:false
 .启动群列表:
-.最近事件:
 .配置文件:private/system/config/Secluded.yaml
-.沙箱:0
-.沙箱记录:[]
 .序号原子:$创建原子 0$
 .响应字典:$创建字典$
 .派发锁:$创建锁$
@@ -70,6 +64,15 @@ secluded事:new $事件$
 如果:%secluded事%!=
     $secluded事.监听 secluded_status %函数@状态%$
     $secluded事.监听 secluded_sandbox_run %函数@沙箱%$
+    $secluded事.监听 secluded_account_list %函数@账号列表面板%$
+    $secluded事.监听 secluded_account_toggle %函数@账号开关面板%$
+    $secluded事.监听 secluded_account_toggle_all %函数@账号全开面板%$
+    $secluded事.监听 secluded_account_default_set %函数@账号默认面板%$
+    $secluded事.监听 secluded_group_list %函数@群列表面板%$
+    $secluded事.监听 secluded_group_toggle %函数@群开关面板%$
+    $secluded事.监听 secluded_group_toggle_all %函数@群全开面板%$
+    $secluded事.监听 secluded_group_default_set %函数@群默认面板%$
+    $secluded事.监听 secluded_group_refresh %函数@群刷新面板%$
 
 [函数]重载
 $确保默认词库$
