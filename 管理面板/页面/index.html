@@ -5,7 +5,7 @@
   <div class="topline">
     <div class="statusbar" id="statusbar"><span class="dot"></span><span id="statusText">检测中</span></div>
     <div class="topbar">
-      <label class="sw"><input id="open" type="checkbox"><span class="track"><span class="thumb"></span><span class="txt t-on">启用</span><span class="txt t-off">关闭</span></span></label>
+      <label class="nb-switch"><input id="open" type="checkbox"><span class="track"><span class="thumb"></span><span class="txt t-on">启用</span><span class="txt t-off">关闭</span></span></label>
     </div>
   </div>
   <div class="tabbar">
@@ -14,40 +14,40 @@
       <button class="tab" type="button" data-tab="accounts">账号列表</button>
       <button class="tab" type="button" data-tab="groups">群列表</button>
     </div>
-    <button id="refreshBtn" class="btn small" type="button">刷新</button>
+    <button id="refreshBtn" class="nb-btn nb-btn-small" type="button">刷新</button>
   </div>
   <div id="configView" class="view config-view">
     <div class="grid">
-      <div class="field">
+      <div class="nb-field">
         <label>词库</label>
         <div class="ctrl"><input id="dic" type="text" placeholder="private/bot/secluded"></div>
       </div>
-      <div class="field">
+      <div class="nb-field">
         <label>对接地址</label>
         <div class="ctrl"><input id="address" type="text" placeholder="ws://127.0.0.1:24804"></div>
       </div>
-      <div class="field">
+      <div class="nb-field">
         <label>令牌</label>
         <div class="ctrl"><input id="token" type="password" placeholder="SecretToken" autocomplete="off"></div>
       </div>
-      <div class="field">
+      <div class="nb-field">
         <label>调试打印</label>
-        <div class="ctrl"><label class="sw"><input id="debug" type="checkbox"><span class="track"><span class="thumb"></span><span class="txt t-on">启用</span><span class="txt t-off">关闭</span></span></label></div>
+        <div class="ctrl"><label class="nb-switch"><input id="debug" type="checkbox"><span class="track"><span class="thumb"></span><span class="txt t-on">启用</span><span class="txt t-off">关闭</span></span></label></div>
       </div>
     </div>
     <div class="actions">
-      <button id="sandbox" class="btn" type="button">沙箱测试</button>
-      <button id="save" class="btn primary" type="button">保存配置</button>
+      <button id="sandbox" class="nb-btn" type="button">沙箱测试</button>
+      <button id="save" class="nb-btn nb-btn-primary" type="button">保存配置</button>
     </div>
   </div>
   <div id="accountsView" class="view" style="display:none">
     <div class="summary">
       <span class="count" id="accountCount">0 个账号</span>
       <div class="actions-row">
-        <button class="btn small" type="button" data-act="account-default" data-enabled="true" id="accountDefOn">新账号默认启用</button>
-        <button class="btn small" type="button" data-act="account-default" data-enabled="false" id="accountDefOff">新账号默认关闭</button>
-        <button class="btn small" type="button" data-act="account-all" data-enabled="true">一键启用</button>
-        <button class="btn small" type="button" data-act="account-all" data-enabled="false">一键关闭</button>
+        <button class="nb-btn nb-btn-small" type="button" data-act="account-default" data-enabled="true" id="accountDefOn">新账号默认启用</button>
+        <button class="nb-btn nb-btn-small" type="button" data-act="account-default" data-enabled="false" id="accountDefOff">新账号默认关闭</button>
+        <button class="nb-btn nb-btn-small" type="button" data-act="account-all" data-enabled="true">一键启用</button>
+        <button class="nb-btn nb-btn-small" type="button" data-act="account-all" data-enabled="false">一键关闭</button>
       </div>
     </div>
     <div id="accountList" class="item-list"></div>
@@ -56,23 +56,23 @@
     <div class="toolbar">
       <label class="select-wrap">机器人账号
         <span class="avatar select-avatar" id="groupAccountAvatar"></span>
-        <select id="groupAccount"></select>
+        <select id="groupAccount" class="nb-select"></select>
       </label>
-      <button id="groupRefresh" class="btn small" type="button">刷新群列表</button>
+      <button id="groupRefresh" class="nb-btn nb-btn-small" type="button">刷新群列表</button>
     </div>
     <div class="summary">
       <span class="count" id="groupCount">0 个群</span>
       <div class="actions-row">
-        <button class="btn small" type="button" data-act="group-default" data-enabled="true" id="groupDefOn">新群默认启用</button>
-        <button class="btn small" type="button" data-act="group-default" data-enabled="false" id="groupDefOff">新群默认关闭</button>
-        <button class="btn small" type="button" data-act="group-all" data-enabled="true">一键启用</button>
-        <button class="btn small" type="button" data-act="group-all" data-enabled="false">一键关闭</button>
+        <button class="nb-btn nb-btn-small" type="button" data-act="group-default" data-enabled="true" id="groupDefOn">新群默认启用</button>
+        <button class="nb-btn nb-btn-small" type="button" data-act="group-default" data-enabled="false" id="groupDefOff">新群默认关闭</button>
+        <button class="nb-btn nb-btn-small" type="button" data-act="group-all" data-enabled="true">一键启用</button>
+        <button class="nb-btn nb-btn-small" type="button" data-act="group-all" data-enabled="false">一键关闭</button>
       </div>
     </div>
     <div id="groupList" class="item-list"></div>
   </div>
 </div>
-<div id="toast" class="toast"></div>
+<div id="toast" class="nb-toast"></div>
 <script>
 (async function () {
   const nebula = await window.__nebulaReady
@@ -82,7 +82,7 @@
   function toast(msg, isErr) {
     const el = $('toast')
     el.textContent = msg
-    el.className = 'toast' + (isErr ? ' err' : '')
+    el.className = 'nb-toast' + (isErr ? ' err' : '')
     el.style.display = 'block'
     clearTimeout(toastTimer)
     toastTimer = setTimeout(() => { el.style.display = 'none' }, 2500)
@@ -215,10 +215,10 @@
       return `<div class="item${on ? '' : ' off'}">
         <div class="avatar"><span>${fallback}</span>${avatar ? `<img src="${esc(avatar)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</div>
         <div class="item-main">
-          <div class="item-name">${esc(name)}${conn ? '<span class="tag">当前在线</span>' : ''}</div>
+          <div class="item-name">${esc(name)}${conn ? '<span class="nb-tag success">当前在线</span>' : ''}</div>
           <div class="item-sub">${esc(sub)}</div>
         </div>
-        <label class="sw"><input type="checkbox" data-act="account" data-account="${esc(account)}" ${on ? 'checked' : ''}><span class="track"><span class="thumb"></span><span class="txt t-on">启用</span><span class="txt t-off">关闭</span></span></label>
+        <label class="nb-switch"><input type="checkbox" data-act="account" data-account="${esc(account)}" ${on ? 'checked' : ''}><span class="track"><span class="thumb"></span><span class="txt t-on">启用</span><span class="txt t-off">关闭</span></span></label>
       </div>`
     }).join('')
   }
@@ -307,7 +307,7 @@
           <div class="item-name" title="${esc(name)}">${esc(name)}</div>
           <div class="item-sub" title="${esc(sub)}">${esc(sub)}</div>
         </div>
-        <label class="sw"><input type="checkbox" data-act="group" data-account="${esc(selectedAccount)}" data-group="${esc(id)}" ${on ? 'checked' : ''}><span class="track"><span class="thumb"></span><span class="txt t-on">启用</span><span class="txt t-off">关闭</span></span></label>
+        <label class="nb-switch"><input type="checkbox" data-act="group" data-account="${esc(selectedAccount)}" data-group="${esc(id)}" ${on ? 'checked' : ''}><span class="track"><span class="thumb"></span><span class="txt t-on">启用</span><span class="txt t-off">关闭</span></span></label>
       </div>`
     }).join('')
   }
