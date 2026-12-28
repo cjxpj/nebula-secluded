@@ -60,7 +60,7 @@ secluded开:$读配置 %配置文件% 启用 false$
     $启动WS$
 如果尾
 secluded机:new $机器人$
-$secluded机.注册 secluded Secluded %secluded开% %库目录%/main.n$
+$secluded机.注册 secluded Secluded %secluded开% %库目录%$"
 secluded事:new $事件$
 如果:%secluded事%!=
     $secluded事.监听 secluded_status %函数@状态%$
