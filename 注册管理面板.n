@@ -139,7 +139,7 @@ connected:false
 // 面板账号列表：账号清单与默认开关。
 [JSON]面板账号列表
 status=文本:ok
-accounts=?
+accounts?
 default_enabled:true
 
 // 面板群项：群号、群名、头像、人数与开关状态。
@@ -157,13 +157,13 @@ name=文本:
 avatar=文本:
 enabled:true
 connected:false
-groups=?
+groups?
 
 // 面板群列表：全部账号的群清单与默认开关。
 [JSON]面板群列表
 status=文本:ok
 default_enabled:true
-sections=?
+sections?
 
 // 面板 secluded_account_list：账号列表与开关状态。
 [函数]账号列表面板

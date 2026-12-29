@@ -17,17 +17,17 @@ problems:[]
 
 // WebSocket 握手请求头：Bearer 协议令牌。
 [JSON]请求头
-Authorization=?
+Authorization?
 
 // 面板成功响应：status=ok，可按需带 messages 字段。
 [JSON]面板成功
 status=文本:ok
-messages=?
+messages?
 
 // 面板错误响应：status=error，error 为错误文本。
 [JSON]面板错误
 status=文本:error
-error=?
+error?
 
 // Sync 包（连接建立确认）：取账号列表 → 缓存账号 → 拉取各账号群列表 → 进程内首次触发 [系统]启动。
 [函数]同步 原=文本

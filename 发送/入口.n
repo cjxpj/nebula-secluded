@@ -4,7 +4,7 @@
 cmd=文本:SendOicqMsg
 seq:0
 rsp:true
-data=?
+data?
 
 // 沙箱记录项：面板 / 协议沙箱捕获的一条文本输出。
 [JSON]沙箱记录项
