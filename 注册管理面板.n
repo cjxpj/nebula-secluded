@@ -53,8 +53,8 @@ $状态JSON$
 昵:测试用户
 const uid:u_sandbox
 机:10000
-_:$临时写 secluded沙箱 1$
-_:$临时写 secluded沙箱记录 []$
+.态_secluded沙箱:1
+.态_secluded沙箱记录:[]
 S:$创建执行 独立$
 上:@{
     来源:%来%
@@ -119,8 +119,8 @@ i3:0
         $沙箱记文本 执行失败：%错.信息%$
     如果尾
 结尾
-_:$临时写 secluded沙箱 0$
-记:$临时读 secluded沙箱记录 []$
+.态_secluded沙箱:0
+记:%态_secluded沙箱记录%
 如果:%记%==
     记:[]
 如果尾

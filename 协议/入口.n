@@ -34,7 +34,7 @@ error?
 列:%原.data.list.0%
 $调试日志 同步 版本=%原.data.version% 平台=%原.data.platform% 账号=%列%$
 如果:%列%!=
-    _:$临时写 secluded账号 %列%$
+    .态_secluded账号:%列%
 如果尾
 列集:%原.data.list%
 集可:$JSON判断 %列集%$
@@ -46,11 +46,11 @@ $调试日志 同步 版本=%原.data.version% 平台=%原.data.platform% 账号
     名:$词库目录$
 如果尾
 $打印 已上线 %名%$
-启:$临时读 Secluded::已启动 false$
+启:%态_已启动%
 如果:%启%==true
     返回
 如果尾
-忽:$临时写 Secluded::已启动 true$
+.态_已启动:true
 账列:$账号列表缓存读$
 账长:$JSON长度 %账列%$
 如果:%账长%==0&&%列%!=
@@ -76,35 +76,29 @@ i:0
 如果:%启动群列表%==
     启动群列表:%首列%
 如果尾
-忽:$临时写 Secluded::启动群列表 %启动群列表%$
+.态_启动群列表:%启动群列表%
 $系统启动$
 
-// 上下文状态落进程级临时值：WS 会话 / 事件监听回调按注册点快照重建帧，写模块变量跨回调会丢；
+// 上下文状态落库作用域状态映射：WS 会话 / 事件监听回调按注册点快照重建帧，写模块变量跨回调会丢；
 // 用户词库执行前由 跑一个 / 回复 从这里取上下文。
 [函数]上下文设字段 字段=文本 值=任意?
-表:$临时读 Secluded::ctx::secluded {}$
+表:%态_secluded%
 如果:!$JSON判断 %表%$
     表:@{}
 如果尾
 表:$JSON设置文本 %表% %字段% %值%$
-忽:$临时写 Secluded::ctx::secluded %表%$
+.态_secluded:%表%
 
 // [系统]启动：连接确认后对全部用户词库触发一次（进程内只触发一次）。
 [函数]系统启动
 机:$取连接账号$
 空:
-忽:$临时写 Secluded::ctx::来源 机器人上线$
-忽:$临时写 Secluded::ctx::群号 %空%$
-忽:$临时写 Secluded::ctx::QQ %空%$
-忽:$临时写 Secluded::ctx::昵称 %空%$
-忽:$临时写 Secluded::ctx::主人 null$
-忽:$临时写 Secluded::ctx::MsgId %空%$
-忽:$临时写 Secluded::ctx::Op %空%$
-忽:$临时写 Secluded::ctx::Mid %空%$
-忽:$临时写 Secluded::ctx::robot %机%$
-忽:$临时写 Secluded::ctx::Robot %机%$
-忽:$临时写 Secluded::ctx::data %空%$
-忽:$临时写 Secluded::ctx::GolineMode %空%$
+.态_来源:机器人上线
+.态_群号,.态_QQ,.态_昵称:%空%
+.态_主人:null
+.态_MsgId,.态_Op,.态_Mid:%空%
+.态_robot,.态_Robot:%机%
+.态_data,.态_GolineMode:%空%
 secluded:@{
     Account:%机%
     MsgId:
@@ -114,7 +108,7 @@ secluded:@{
     Uin:
     图片:[]
 }
-忽:$临时写 Secluded::ctx::secluded %secluded%$
+.态_secluded:%secluded%
 $跑词库 启动 - 系统 [] []$
 
 // [系统]推送：System=System 且 InstantPush=InstantPush；%data% 为推送 Json。
@@ -125,21 +119,21 @@ js:$取消息标签 %数% Json$
 如果:%账开%!=true
     返回 $调试日志 账号已关闭，忽略系统推送 账号=%机%$
 如果尾
-忽:$临时写 Secluded::ctx::data %数%$
+.态_data:%数%
 如果:%js%!=
-    忽:$临时写 Secluded::ctx::data %js%$
+    .态_data:%js%
 如果尾
-忽:$临时写 Secluded::ctx::来源 系统推送$
-忽:$临时写 Secluded::ctx::群号 空 0$
-忽:$临时写 Secluded::ctx::QQ 空 0$
-忽:$临时写 Secluded::ctx::昵称 空 0$
-忽:$临时写 Secluded::ctx::主人 null$
-忽:$临时写 Secluded::ctx::MsgId 空 0$
-忽:$临时写 Secluded::ctx::Mid 空 0$
-忽:$临时写 Secluded::ctx::Op 空 0$
-忽:$临时写 Secluded::ctx::robot %机%$
-忽:$临时写 Secluded::ctx::Robot %机%$
-忽:$临时写 Secluded::ctx::GolineMode $取消息标签 %数% GolineMode$$
+.态_来源:系统推送
+.态_群号:
+.态_QQ:
+.态_昵称:
+.态_主人:null
+.态_MsgId:
+.态_Mid:
+.态_Op:
+.态_robot,.态_Robot:%机%
+链模:$取消息标签 %数% GolineMode$
+.态_GolineMode:%链模%
 忽:$上下文设字段 Account %机%$
 $跑词库 推送 - 系统 [] []$
 
@@ -251,7 +245,8 @@ i:0
 如果:%昵%==
     昵:$取消息标签 %数% UinName$
 如果尾
-忽:$临时写 Secluded::ctx::uid $取消息标签 %数% Uid$$
+链号:$取消息标签 %数% Uid$
+.态_uid:%链号%
 主:null
 根:$词库目录$
 管:$读文件 %根%/admin.txt$
@@ -301,7 +296,7 @@ k:0
 操:$取消息标签 %数% Op$
 灰:$取消息标签 %数% GolineMode$
 中2:$取消息标签 %数% Mid$
-_:$临时写 secluded最近 %时间戳%$
+.态_secluded最近:%时间戳%
 机2:new $机器人$
 $机2.状态 secluded Secluded true$
 锁:$派发锁.加锁 60000$
@@ -309,20 +304,18 @@ $机2.状态 secluded Secluded true$
     返回 $错误日志 派发锁超时，丢弃本条消息$
 如果尾
 try=错:
-    忽:$临时写 Secluded::ctx::来源 %源%$
-    忽:$临时写 Secluded::ctx::群号 %目%$
-    忽:$临时写 Secluded::ctx::QQ %号%$
-    忽:$临时写 Secluded::ctx::qq %号%$
-    忽:$临时写 Secluded::ctx::uid %uid%$
-    忽:$临时写 Secluded::ctx::昵称 %昵%$
-    忽:$临时写 Secluded::ctx::主人 %主%$
-    忽:$临时写 Secluded::ctx::MsgId %中%$
-    忽:$临时写 Secluded::ctx::Mid %中2%$
-    忽:$临时写 Secluded::ctx::Op %操%$
-    忽:$临时写 Secluded::ctx::robot %机%$
-    忽:$临时写 Secluded::ctx::Robot %机%$
-    忽:$临时写 Secluded::ctx::data %数%$
-    忽:$临时写 Secluded::ctx::GolineMode %灰%$
+    .态_来源:%源%
+    .态_群号:%目%
+    .态_QQ,.态_qq:%号%
+    .态_uid:%uid%
+    .态_昵称:%昵%
+    .态_主人:%主%
+    .态_MsgId:%中%
+    .态_Mid:%中2%
+    .态_Op:%操%
+    .态_robot,.态_Robot:%机%
+    .态_data:%数%
+    .态_GolineMode:%灰%
     secluded:@{
         Account:%机%
         MsgId:%中%
@@ -332,7 +325,7 @@ try=错:
         Uin:%号%
         图片:%图%
     }
-    忽:$临时写 Secluded::ctx::secluded %secluded%$
+    .态_secluded:%secluded%
     $调试日志 消息 来源=%源% 群=%目% QQ=%号% 文=%文%$
     如果:%事%==true
         $跑词库 %文% %目% 群事件 %艾% %名%$
@@ -411,21 +404,21 @@ j:0
 
 // 跑一个词库文件：继承 / 群事件 / 系统 / 内部 四种执行模式；非空输出按消息来源回复。
 [函数]跑一个 路=文本 触=文本 目=文本|数值 模=文本 实=文本 艾=@[任意] 名=@[文本]
-来源:$临时读 Secluded::ctx::来源$
-群号:$临时读 Secluded::ctx::群号$
-QQ:$临时读 Secluded::ctx::QQ$
-qq:$临时读 Secluded::ctx::qq$
-uid:$临时读 Secluded::ctx::uid$
-昵称:$临时读 Secluded::ctx::昵称$
-主人:$临时读 Secluded::ctx::主人$
-MsgId:$临时读 Secluded::ctx::MsgId$
-Mid:$临时读 Secluded::ctx::Mid$
-Op:$临时读 Secluded::ctx::Op$
-robot:$临时读 Secluded::ctx::robot$
-Robot:$临时读 Secluded::ctx::Robot$
-data:$临时读 Secluded::ctx::data$
-GolineMode:$临时读 Secluded::ctx::GolineMode$
-secluded:$临时读 Secluded::ctx::secluded {}$
+来源:%态_来源%
+群号:%态_群号%
+QQ:%态_QQ%
+qq:%态_qq%
+uid:%态_uid%
+昵称:%态_昵称%
+主人:%态_主人%
+MsgId:%态_MsgId%
+Mid:%态_Mid%
+Op:%态_Op%
+robot:%态_robot%
+Robot:%态_Robot%
+data:%态_data%
+GolineMode:%态_GolineMode%
+secluded:%态_secluded%
 执:$创建执行 独立$
 // 接口装饰器收集的函数指针列表：由引入接口的词库带进运行时，直接执行本文件时没有。
 有:$存在变量 f$
@@ -497,9 +490,9 @@ $回复 %出%$
 
 // 回复当前消息来源（上下文取模块变量，派发期间已加锁）。
 [函数]回复 文=文本
-secluded:$临时读 Secluded::ctx::secluded {}$
-Mid:$临时读 Secluded::ctx::Mid$
-uid:$临时读 Secluded::ctx::uid$
+secluded:%态_secluded%
+Mid:%态_Mid%
+uid:%态_uid%
 文:$替换 %文% \\r "\n"$
 如果:%文%==
     返回
@@ -573,22 +566,22 @@ W:$WS连接 %址% true 30000 %凭%$
 // 连接号、句柄与在线标记必须早于 `启动` 写入：自动重连在后台线程建链，
 // 连接成功后马上回调连接成功，晚写会把在线标记覆盖回 false、后续发送全部被丢弃。
 // 这些状态放进程级临时表：面板重载会加载新实例，只有共享状态才能断开旧连接、回报真实在线状态。
-_:$临时写 secluded连接号 %号%$
-_:$临时写 secluded在线 0$
-_:$临时写 secluded句柄 %W%$
+.态_secluded连接号:%号%
+.态_secluded在线:0
+.态_secluded句柄:%W%
 忽:$W.启动$
 
 // 断开 WS（清句柄、连接号与在线状态）。
 [函数]断开
-W:$临时读 secluded句柄 空$
+W:%态_secluded句柄%
 如果:%W%!=&&%W%!=空
     $调试日志 WS 停止$
     忽:$W.断开连接$
 如果尾
-_:$临时写 secluded连接号 %空% 0$
-_:$临时写 secluded在线 0$
-_:$临时写 secluded句柄 空 0$
-_:$临时写 secluded账号 %空% 0$
+.态_secluded连接号:
+.态_secluded在线:0
+.态_secluded句柄:空
+.态_secluded账号:
 
 // 按配置重连（面板「重载」用）。
 [函数]重连
@@ -601,7 +594,7 @@ $启动WS$
 如果:%号%!=%现%
     返回
 如果尾
-_:$临时写 secluded在线 1$
+.态_secluded在线:1
 $调试日志 WS 已连接$
 机:new $机器人$
 $机.状态 secluded Secluded true$
@@ -614,7 +607,7 @@ $机.状态 secluded Secluded true$
 如果:%号%!=%现%
     返回
 如果尾
-_:$临时写 secluded在线 0$
+.态_secluded在线:0
 $错误日志 WS 已断开$
 机:new $机器人$
 $机.状态 secluded Secluded false$
@@ -627,7 +620,7 @@ $跑词库 断开连接 - 内部 [] []$
     返回
 如果尾
 如果:$取在线$
-    句:$临时读 secluded句柄 空$
+    句:%态_secluded句柄%
     如果:%句%!=&&%句%!=空
         忽:$句.Ping$
 
@@ -647,7 +640,7 @@ $跑词库 断开连接 - 内部 [] []$
     连:true
 如果尾
 账:$取连接账号$
-近:$临时读 secluded最近$
+近:%态_secluded最近%
 址:%整.对接地址%
 如果:%址%==
     址:ws://127.0.0.1:24804

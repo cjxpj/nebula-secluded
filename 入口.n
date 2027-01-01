@@ -2,6 +2,34 @@ $引入 @/协议$
 
 // 初始化：声明库模块状态并读取 Secluded 配置。
 [f]初始化
+.如状态:$存在变量 态_已初始化$
+如果:%如状态%!=true
+    .态_已初始化:1
+    .态_GolineMode:
+    .态_Mid:
+    .态_MsgId:
+    .态_Op:
+    .态_QQ:
+    .态_Robot:
+    .态_data:
+    .态_qq:
+    .态_robot:
+    .态_secluded:{}
+    .态_uid:
+    .态_主人:
+    .态_昵称:
+    .态_来源:
+    .态_群号:
+    .态_启动群列表:
+    .态_已启动:false
+    .态_secluded句柄:空
+    .态_secluded在线:0
+    .态_secluded最近:
+    .态_secluded沙箱:0
+    .态_secluded沙箱记录:[]
+    .态_secluded账号:
+    .态_secluded连接号:
+如果尾
 .配置文件:private/system/config/Secluded.yaml
 .序号原子:$创建原子 0$
 .响应字典:{}
