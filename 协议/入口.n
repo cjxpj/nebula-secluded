@@ -35,7 +35,6 @@ error?
 $调试日志 同步 版本=%原.data.version% 平台=%原.data.platform% 账号=%列%$
 如果:%列%!=
     _:$临时写 secluded账号 %列%$
-    secluded.Account:%列%
 如果尾
 列集:%原.data.list%
 集可:$JSON判断 %列集%$
@@ -47,11 +46,11 @@ $调试日志 同步 版本=%原.data.version% 平台=%原.data.platform% 账号
     名:$词库目录$
 如果尾
 $打印 已上线 %名%$
-启:%已启动%
+启:$临时读 Secluded::已启动 false$
 如果:%启%==true
     返回
 如果尾
-已启动:true
+忽:$临时写 Secluded::已启动 true$
 账列:$账号列表缓存读$
 账长:$JSON长度 %账列%$
 如果:%账长%==0&&%列%!=
@@ -77,21 +76,35 @@ i:0
 如果:%启动群列表%==
     启动群列表:%首列%
 如果尾
+忽:$临时写 Secluded::启动群列表 %启动群列表%$
 $系统启动$
+
+// 上下文状态落进程级临时值：WS 会话 / 事件监听回调按注册点快照重建帧，写模块变量跨回调会丢；
+// 用户词库执行前由 跑一个 / 回复 从这里取上下文。
+[函数]上下文设字段 字段=文本 值=任意?
+表:$临时读 Secluded::ctx::secluded {}$
+如果:!$JSON判断 %表%$
+    表:@{}
+如果尾
+表:$JSON设置文本 %表% %字段% %值%$
+忽:$临时写 Secluded::ctx::secluded %表%$
 
 // [系统]启动：连接确认后对全部用户词库触发一次（进程内只触发一次）。
 [函数]系统启动
 机:$取连接账号$
 空:
-来源:机器人上线
-群号:%空%
-QQ:%空%
-昵称:%空%
-主人:null
-MsgId,Op:%空%
-Mid:%空%
-robot,Robot:%机%
-data,GolineMode:%空%
+忽:$临时写 Secluded::ctx::来源 机器人上线$
+忽:$临时写 Secluded::ctx::群号 %空%$
+忽:$临时写 Secluded::ctx::QQ %空%$
+忽:$临时写 Secluded::ctx::昵称 %空%$
+忽:$临时写 Secluded::ctx::主人 null$
+忽:$临时写 Secluded::ctx::MsgId %空%$
+忽:$临时写 Secluded::ctx::Op %空%$
+忽:$临时写 Secluded::ctx::Mid %空%$
+忽:$临时写 Secluded::ctx::robot %机%$
+忽:$临时写 Secluded::ctx::Robot %机%$
+忽:$临时写 Secluded::ctx::data %空%$
+忽:$临时写 Secluded::ctx::GolineMode %空%$
 secluded:@{
     Account:%机%
     MsgId:
@@ -101,6 +114,7 @@ secluded:@{
     Uin:
     图片:[]
 }
+忽:$临时写 Secluded::ctx::secluded %secluded%$
 $跑词库 启动 - 系统 [] []$
 
 // [系统]推送：System=System 且 InstantPush=InstantPush；%data% 为推送 Json。
@@ -111,21 +125,22 @@ js:$取消息标签 %数% Json$
 如果:%账开%!=true
     返回 $调试日志 账号已关闭，忽略系统推送 账号=%机%$
 如果尾
-data:%数%
+忽:$临时写 Secluded::ctx::data %数%$
 如果:%js%!=
-    data:%js%
+    忽:$临时写 Secluded::ctx::data %js%$
 如果尾
-来源:系统推送
-群号:
-QQ:
-昵称:
-主人:null
-MsgId:
-Mid:
-Op:
-robot,Robot:%机%
-GolineMode:$取消息标签 %数% GolineMode$
-secluded.Account:%机%
+忽:$临时写 Secluded::ctx::来源 系统推送$
+忽:$临时写 Secluded::ctx::群号 空 0$
+忽:$临时写 Secluded::ctx::QQ 空 0$
+忽:$临时写 Secluded::ctx::昵称 空 0$
+忽:$临时写 Secluded::ctx::主人 null$
+忽:$临时写 Secluded::ctx::MsgId 空 0$
+忽:$临时写 Secluded::ctx::Mid 空 0$
+忽:$临时写 Secluded::ctx::Op 空 0$
+忽:$临时写 Secluded::ctx::robot %机%$
+忽:$临时写 Secluded::ctx::Robot %机%$
+忽:$临时写 Secluded::ctx::GolineMode $取消息标签 %数% GolineMode$$
+忽:$上下文设字段 Account %机%$
 $跑词库 推送 - 系统 [] []$
 
 // 取消息标签：<data数组> <键> → 第一个出现该键的值（空串表示缺失）。
@@ -236,7 +251,7 @@ i:0
 如果:%昵%==
     昵:$取消息标签 %数% UinName$
 如果尾
-uid:$取消息标签 %数% Uid$
+忽:$临时写 Secluded::ctx::uid $取消息标签 %数% Uid$$
 主:null
 根:$词库目录$
 管:$读文件 %根%/admin.txt$
@@ -294,19 +309,20 @@ $机2.状态 secluded Secluded true$
     返回 $错误日志 派发锁超时，丢弃本条消息$
 如果尾
 try=错:
-    来源:%源%
-    群号:%目%
-    QQ:%号%
-    qq:%号%
-    uid:%uid%
-    昵称:%昵%
-    主人:%主%
-    MsgId:%中%
-    Mid:%中2%
-    Op:%操%
-    robot,Robot:%机%
-    data:%数%
-    GolineMode:%灰%
+    忽:$临时写 Secluded::ctx::来源 %源%$
+    忽:$临时写 Secluded::ctx::群号 %目%$
+    忽:$临时写 Secluded::ctx::QQ %号%$
+    忽:$临时写 Secluded::ctx::qq %号%$
+    忽:$临时写 Secluded::ctx::uid %uid%$
+    忽:$临时写 Secluded::ctx::昵称 %昵%$
+    忽:$临时写 Secluded::ctx::主人 %主%$
+    忽:$临时写 Secluded::ctx::MsgId %中%$
+    忽:$临时写 Secluded::ctx::Mid %中2%$
+    忽:$临时写 Secluded::ctx::Op %操%$
+    忽:$临时写 Secluded::ctx::robot %机%$
+    忽:$临时写 Secluded::ctx::Robot %机%$
+    忽:$临时写 Secluded::ctx::data %数%$
+    忽:$临时写 Secluded::ctx::GolineMode %灰%$
     secluded:@{
         Account:%机%
         MsgId:%中%
@@ -316,6 +332,7 @@ try=错:
         Uin:%号%
         图片:%图%
     }
+    忽:$临时写 Secluded::ctx::secluded %secluded%$
     $调试日志 消息 来源=%源% 群=%目% QQ=%号% 文=%文%$
     如果:%事%==true
         $跑词库 %文% %目% 群事件 %艾% %名%$
@@ -394,6 +411,21 @@ j:0
 
 // 跑一个词库文件：继承 / 群事件 / 系统 / 内部 四种执行模式；非空输出按消息来源回复。
 [函数]跑一个 路=文本 触=文本 目=文本|数值 模=文本 实=文本 艾=@[任意] 名=@[文本]
+来源:$临时读 Secluded::ctx::来源$
+群号:$临时读 Secluded::ctx::群号$
+QQ:$临时读 Secluded::ctx::QQ$
+qq:$临时读 Secluded::ctx::qq$
+uid:$临时读 Secluded::ctx::uid$
+昵称:$临时读 Secluded::ctx::昵称$
+主人:$临时读 Secluded::ctx::主人$
+MsgId:$临时读 Secluded::ctx::MsgId$
+Mid:$临时读 Secluded::ctx::Mid$
+Op:$临时读 Secluded::ctx::Op$
+robot:$临时读 Secluded::ctx::robot$
+Robot:$临时读 Secluded::ctx::Robot$
+data:$临时读 Secluded::ctx::data$
+GolineMode:$临时读 Secluded::ctx::GolineMode$
+secluded:$临时读 Secluded::ctx::secluded {}$
 执:$创建执行 独立$
 // 接口装饰器收集的函数指针列表：由引入接口的词库带进运行时，直接执行本文件时没有。
 有:$存在变量 f$
@@ -465,6 +497,9 @@ $回复 %出%$
 
 // 回复当前消息来源（上下文取模块变量，派发期间已加锁）。
 [函数]回复 文=文本
+secluded:$临时读 Secluded::ctx::secluded {}$
+Mid:$临时读 Secluded::ctx::Mid$
+uid:$临时读 Secluded::ctx::uid$
 文:$替换 %文% \\r "\n"$
 如果:%文%==
     返回

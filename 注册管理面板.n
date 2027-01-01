@@ -51,7 +51,7 @@ $状态JSON$
     触:#私聊#%文%
 如果尾
 昵:测试用户
-uid:u_sandbox
+const uid:u_sandbox
 机:10000
 _:$临时写 secluded沙箱 1$
 _:$临时写 secluded沙箱记录 []$
@@ -292,7 +292,7 @@ i:0
         项:$JSON解析 %全% %j%$
         j+:1
         如果:%项.Account%==%账%
-            群号:%项.GroupId%
+            const 群号:%项.GroupId%
             名:%项.GroupName%
             人数:%项.People%
             群启:$群启用 %账% %群号%$
