@@ -55,21 +55,7 @@ const uid:u_sandbox
 机:10000
 .态_secluded沙箱:1
 .态_secluded沙箱记录:[]
-S:$创建执行 独立$
-上:@{
-    来源:%来%
-    群号:%标%
-    QQ:%用%
-    qq:%用%
-    uid:%uid%
-    昵称:%昵%
-    主人:null
-    MsgId:0
-    Op:
-    robot:%机%
-    Robot:%机%
-    data:%文%
-    GolineMode:
+.态_当前:@当前状态{
     secluded:@{
         Account:%机%
         MsgId:0
@@ -79,7 +65,33 @@ S:$创建执行 独立$
         Uin:%用%
         图片:[]
     }
+    Mid:
+    uid::%uid%
+    MsgId:0
+    GolineMode:
+    QQ::%用%
+    昵称::%昵%
+    AT号:
+    AT名:
 }
+上:@消息上下文{
+    来源:%来%
+    群号:%标%
+    QQ:%用%
+    qq:%用%
+    uid:%uid%
+    昵称:%昵%
+    主人:null
+    MsgId:0
+    Mid:
+    Op:
+    robot:%机%
+    Robot:%机%
+    data:%文%
+    GolineMode:
+    secluded:%态_当前.secluded%
+}
+S:$创建执行 独立$
 _:$S.设置变量 %上%$
 有:$存在变量 f$
 如果:%有%==true
